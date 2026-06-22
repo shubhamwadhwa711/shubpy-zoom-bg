@@ -9,6 +9,10 @@
 
   html,body { width:1920px; height:1080px; }
 
+  /* 16:9 landscape page for PDF export (1920x1080 @96dpi = 20in x 11.25in) so Canva imports at the right ratio */
+  @page { size:20in 11.25in; margin:0; }
+  @media print { html,body{ -webkit-print-color-adjust:exact; print-color-adjust:exact; } }
+
   .stage{
     position:relative;
     width:1920px; height:1080px;
