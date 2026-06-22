@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap');
+
+  * { margin:0; padding:0; box-sizing:border-box; }
+
+  html,body { width:1920px; height:1080px; }
+
+  .stage{
+    position:relative;
+    width:1920px; height:1080px;
+    overflow:hidden;
+    font-family:'Inter',sans-serif;
+    background:
+      radial-gradient(1200px 800px at 80% 75%, #ffffff 0%, rgba(255,255,255,0) 60%),
+      linear-gradient(135deg, #c9d3df 0%, #dde4ec 42%, #eef1f5 72%, #f6f8fa 100%);
+  }
+
+  /* faint tech grid texture, kept very subtle */
+  .stage::before{
+    content:"";
+    position:absolute; inset:0;
+    background-image:
+      linear-gradient(rgba(47,107,255,0.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(47,107,255,0.05) 1px, transparent 1px);
+    background-size:64px 64px;
+    -webkit-mask-image:linear-gradient(120deg, rgba(0,0,0,0.9), rgba(0,0,0,0) 55%);
+            mask-image:linear-gradient(120deg, rgba(0,0,0,0.9), rgba(0,0,0,0) 55%);
+  }
+
+  /* ---------- LOGO top-right ---------- */
+  .logo{ position:absolute; top:54px; right:72px; height:96px; }
+  .logo img{ height:100%; display:block; }
+
+  /* ---------- HEADLINE block top-left ---------- */
+  .head{ position:absolute; top:62px; left:78px; width:1000px; }
+  .headline{
+    font-family:'Poppins',sans-serif;
+    font-weight:800;
+    font-size:62px;
+    line-height:1.12;
+    color:#10131a;
+    letter-spacing:-0.5px;
+  }
+  .headline .accent{ color:#2f6bff; }
+
+  /* ---------- PILL badge ---------- */
+  .pill{
+    display:inline-block;
+    margin-top:26px;
+    padding:13px 30px;
+    border-radius:40px;
+    font-family:'Poppins',sans-serif;
+    font-weight:700;
+    font-size:25px;
+    color:#0b1f4d;
+    background:linear-gradient(90deg, #5b93ff 0%, #a9c6ff 55%, #ffffff 100%);
+    box-shadow:0 6px 22px rgba(47,107,255,0.28);
+  }
+
+  /* ---------- Ideal referral ---------- */
+  .referral{
+    margin-top:30px;
+    font-size:32px;
+    line-height:1.32;
+    color:#1d2430;
+    max-width:780px;
+    font-weight:400;
+  }
+  .referral b{ font-weight:700; color:#10131a; }
+
+  /* ---------- Visual motif: browser + dashboard ---------- */
+  .visual{ position:absolute; left:96px; top:560px; }
+
+  .browser{
+    width:560px; height:330px;
+    background:#ffffff;
+    border-radius:18px;
+    box-shadow:0 26px 60px rgba(20,40,90,0.20);
+    border:1px solid rgba(20,40,90,0.06);
+    overflow:hidden;
+  }
+  .browser .bar{
+    height:46px; background:#f1f4f9;
+    display:flex; align-items:center; gap:10px; padding:0 18px;
+    border-bottom:1px solid #e6ebf2;
+  }
+  .browser .bar i{ width:13px; height:13px; border-radius:50%; display:block; }
+  .dot1{ background:#ff5f57; } .dot2{ background:#febc2e; } .dot3{ background:#28c840; }
+  .browser .url{
+    margin-left:14px; height:22px; flex:1; max-width:330px;
+    background:#e4eaf3; border-radius:11px;
+  }
+  .browser .body{ padding:26px 28px; }
+  .browser .h{ height:26px; width:62%; border-radius:7px;
+    background:linear-gradient(90deg,#2f6bff,#7aa6ff); margin-bottom:18px; }
+  .browser .row{ height:14px; border-radius:7px; background:#e7ecf4; margin-bottom:13px; }
+  .browser .row.s{ width:90%; } .browser .row.m{ width:78%; } .browser .row.l{ width:60%; }
+  .browser .cards{ display:flex; gap:14px; margin-top:8px; }
+  .browser .card{ flex:1; height:74px; border-radius:11px; background:#eef3fb;
+    border:1px solid #e1e9f6; }
+  .browser .card.on{ background:linear-gradient(160deg,#2f6bff,#6f9dff); }
+
+  /* floating stat chip */
+  .chip{
+    position:absolute; left:470px; top:-34px;
+    background:#ffffff; border-radius:14px;
+    box-shadow:0 18px 40px rgba(20,40,90,0.18);
+    padding:16px 22px; display:flex; align-items:center; gap:14px;
+    border:1px solid rgba(20,40,90,0.05);
+  }
+  .chip .ic{ width:44px; height:44px; border-radius:11px;
+    background:linear-gradient(160deg,#2f6bff,#6f9dff); display:flex;
+    align-items:center; justify-content:center; color:#fff;
+    font-family:'Poppins'; font-weight:800; font-size:24px; }
+  .chip .t b{ font-family:'Poppins'; font-weight:700; font-size:21px; color:#10131a; display:block; white-space:nowrap; }
+  .chip .t span{ font-size:15px; color:#5a6573; white-space:nowrap; }
+
+  /* ---------- Name bar bottom-left ---------- */
+  .namebar{
+    position:absolute; left:0; bottom:48px;
+    padding:18px 60px 18px 78px;
+    background:linear-gradient(90deg, #5b93ff 0%, #9fc0ff 60%, rgba(255,255,255,0) 100%);
+    border-radius:0 60px 60px 0;
+    min-width:520px;
+  }
+  .namebar .nm{ font-family:'Poppins'; font-weight:800; font-size:42px; color:#0b1f4d; line-height:1; }
+  .namebar .rl{ font-family:'Poppins'; font-weight:600; font-size:21px; color:#10306e; margin-top:6px; }
+
+  /* ---------- contact line bottom ---------- */
+  .contact{
+    position:absolute; bottom:18px; left:80px;
+    font-size:19px; color:#41506a; font-weight:500; letter-spacing:0.2px;
+  }
+  .contact b{ color:#2f6bff; }
+</style>
+</head>
+<body>
+  <div class="stage">
+
+    <div class="logo">
+      <img src="assets/shubpy-logo-color.png" alt="Shubpy Solutions">
+    </div>
+
+    <div class="head">
+      <div class="headline">Anyone Can Build With AI.<br>We Make It <span class="accent">Actually Work</span>,<br>and Keep It Working.</div>
+      <div class="pill">Custom Software &nbsp;·&nbsp; Web Apps &amp; Sites &nbsp;·&nbsp; SEO + AI Search &nbsp;·&nbsp; Maintained</div>
+      <div class="referral"><b>Ideal Referral:</b> owners who built something (often with AI) and are now stuck, or advisors whose clients keep needing a reliable tech partner.</div>
+    </div>
+
+    <div class="visual">
+      <div class="browser">
+        <div class="bar"><i class="dot1"></i><i class="dot2"></i><i class="dot3"></i><span class="url"></span></div>
+        <div class="body">
+          <div class="h"></div>
+          <div class="row s"></div>
+          <div class="row m"></div>
+          <div class="row l"></div>
+          <div class="cards"><div class="card on"></div><div class="card"></div><div class="card"></div></div>
+        </div>
+      </div>
+      <div class="chip">
+        <div class="ic">{ }</div>
+        <div class="t"><b>Live in production</b><span>portals · bookings · e-sign</span></div>
+      </div>
+    </div>
+
+    <div class="namebar">
+      <div class="nm">Shubham</div>
+      <div class="rl">Shubpy Solutions · Your Tech Partner, Build to the Years After</div>
+    </div>
+
+    <div class="contact">info@shubpy.com &nbsp;·&nbsp; +91 89688 96333 &nbsp;·&nbsp; book 15 min: bookings.vryno.com &nbsp;·&nbsp; <b>shubpy.com</b></div>
+
+  </div>
+</body>
+</html>
